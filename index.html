@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sound-from-scratch</title>
+<style>
+  body { margin: 0; background: #0d0b16; color: #ece8f7; font: 16px/1.5 ui-monospace, Consolas, Menlo, monospace; }
+  main { max-width: 1000px; margin: auto; padding: 48px 20px; }
+  h1 { font-size: 28px; margin: 0; }
+  a { color: #b79bff; }
+  ul { list-style: none; padding: 0; margin: 40px 0; display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  button { width: 100%; font: inherit; color: inherit; text-align: left; background: #17122a; border: 1px solid #2c2349; border-radius: 6px; padding: 14px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: #8a63ff; outline: none; }
+  button.on { background: #231a40; }
+  img { display: block; width: 100%; height: 48px; margin-top: 10px; }
+  p { margin: 8px 0 0; color: #a9a0c6; font-size: 14px; }
+</style>
+<main>
+  <h1>sound-from-scratch</h1>
+  <p>Click to listen. Free for any project, no credit needed. <a href="https://github.com/Babouche06610/sound-from-scratch">Code and downloads</a></p>
+  <ul>
+<!-- list -->
+<li><button data-sound="coin"><b>Coin</b><img src="assets/coin.svg" alt=""></button><p>Two notes, the second one higher and longer: our ear hears a reward.</p></li>
+<li><button data-sound="jump"><b>Jump</b><img src="assets/jump.svg" alt=""></button><p>The pitch goes up with the character.</p></li>
+<li><button data-sound="laser"><b>Laser</b><img src="assets/laser.svg" alt=""></button><p>The opposite: a very fast fall.</p></li>
+<li><button data-sound="explosion"><b>Explosion</b><img src="assets/explosion.svg" alt=""></button><p>Low noise for the blast, and a falling note that you feel more than you hear.</p></li>
+<li><button data-sound="hit"><b>Hit</b><img src="assets/hit.svg" alt=""></button><p>A short noise for the skin, a low note for the weight.</p></li>
+<li><button data-sound="power_up"><b>Power up</b><img src="assets/power_up.svg" alt=""></button><p>A chord, one note after the other, faster than you can count.</p></li>
+<li><button data-sound="game_over"><b>Game over</b><img src="assets/game_over.svg" alt=""></button><p>Four notes going down, each one a little sadder and longer.</p></li>
+<li><button data-sound="click"><b>Click</b><img src="assets/click.svg" alt=""></button><p>Almost nothing. A button is pressed a thousand times: it must not tire anybody.</p></li>
+<li><button data-sound="hover"><b>Hover</b><img src="assets/hover.svg" alt=""></button><p>Even less.</p></li>
+<li><button data-sound="success"><b>Success</b><img src="assets/success.svg" alt=""></button><p>Three notes of the same major chord. Major sounds happy.</p></li>
+<li><button data-sound="error"><b>Error</b><img src="assets/error.svg" alt=""></button><p>Two notes too close to each other: they fight, and it feels wrong.</p></li>
+<li><button data-sound="notification"><b>Notification</b><img src="assets/notification.svg" alt=""></button><p>A bell: one note, plus others that are not in tune with it and die faster.</p></li>
+<li><button data-sound="footstep"><b>Footstep</b><img src="assets/footstep.svg" alt=""></button><p>Soft noise, twice: the heel, then the toes.</p></li>
+<li><button data-sound="door"><b>Door</b><img src="assets/door.svg" alt=""></button><p>A creak is a buzz that hesitates. Then the wood closes.</p></li>
+<li><button data-sound="heartbeat"><b>Heartbeat</b><img src="assets/heartbeat.svg" alt=""></button><p>Two low beats. Play it faster to scare people.</p></li>
+<li><button data-sound="whoosh"><b>Whoosh</b><img src="assets/whoosh.svg" alt=""></button><p>Wind that comes and goes.</p></li>
+<!-- /list -->
+  </ul>
+  <p>by <a href="https://github.com/Babouche06610">BOX² Studio</a></p>
+</main>
+<script>
+  for (const button of document.querySelectorAll("button")) {
+    const audio = new Audio(`wav/${button.dataset.sound}.wav`);
+    audio.preload = "none";
+    audio.onended = () => button.classList.remove("on");
+    button.onclick = () => { audio.currentTime = 0; audio.play(); button.classList.add("on"); };
+  }
+</script>
+</html>
